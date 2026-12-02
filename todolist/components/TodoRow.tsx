@@ -4,15 +4,20 @@ import { Task } from '../types/Types'
 interface TodoRowProps {
     item: Task
     onToggle: (id: number) => void
+    onRemove: (id: number) => void
 }
 
-export default function TodoRow({ item, onToggle }: TodoRowProps) {
+export default function TodoRow({ item, onToggle, onRemove }: TodoRowProps) {
     return (
-        <Pressable onPress={() => onToggle(item.id)} style={styles.row}>
-            <Text key={item.completed ? 'done' : 'notdone'}
+        <Pressable
+         onPress={() => onToggle(item.id)}
+         onLongPress={() => onRemove(item.id)}
+         style={styles.row}
+        >
+        <Text key={item.completed ? 'done' : 'notdone'}
             style={[styles.text, item.completed && styles.completed]}>
                 {item.text}
-            </Text>
+        </Text>
         </Pressable>
     )
 }

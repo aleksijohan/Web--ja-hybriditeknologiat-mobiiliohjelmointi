@@ -1,44 +1,27 @@
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, Text, View, TextInput, FlatList, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Task } from './types/Types';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+//import AsyncStorage from '@react-native-async-storage/async-storage';
 import TodoRow from './components/TodoRow';
-
+import { useTodos } from './hooks/useTodos';
 
 const STORAGE_KEY = '@todo_tasks'
 
 export default function App() {
-  const [input, setInput] = useState<string>('')
-  const [tasks, setTasks] = useState<Task[]>([])
+  const { tasks, addTask, toggleTask, removeTask } = useTodos()
+  const [input, setInput] = useState('')
+  //const [tasks, setTasks] = useState<Task[]>([])
 
-  useEffect(() => {
-    const loadTasks = async () => {
-      
-      const data = await AsyncStorage.getItem(STORAGE_KEY)
-      if (data) {
-        setTasks(JSON.parse(data))
-      }
-    }
-    loadTasks()
-  }, [])
 
-  useEffect(() => {
-    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
-  }, [tasks])
- 
-  const addTask = () => {
-    if (!input.trim()) return
-    setTasks([{ id: Date.now(), text: input, completed: false }, ...tasks])
+  const handleAdd = () => {
+    addTask(input)
     setInput('')
   }
 
-  const toggleTask = (id: number) => {
-    setTasks(tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t))
-  }
-
   return (
+  
     <SafeAreaView style={styles.container}>
       <Text style={styles.title}>Todo List</Text>
       <View style={styles.row}>
@@ -47,16 +30,18 @@ export default function App() {
           value={input}
           onChangeText={setInput}
           placeholder="Add a new task"
-          onSubmitEditing={addTask} 
+          onSubmitEditing={handleAdd} 
         />
-        <Pressable onPress={addTask}>
+        <Pressable onPress={handleAdd}>
           <Text style={styles.save}>Save</Text>
         </Pressable>
       </View>
       <FlatList<Task>
         data={tasks}
         keyExtractor={item => item.id.toString()}
-        renderItem={({ item }) => <TodoRow item={item} onToggle={toggleTask} />} />
+        renderItem={({ item }) => (
+          <TodoRow item={item} onToggle={toggleTask} onRemove={removeTask} />
+        )} />
       <StatusBar style="auto" />
     </SafeAreaView>
   );
