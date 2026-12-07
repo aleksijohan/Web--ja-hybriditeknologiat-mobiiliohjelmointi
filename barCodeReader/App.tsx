@@ -65,12 +65,9 @@ const styles = StyleSheet.create({
     fontSize: 24
   },
   resultBox: {
-    position: 'absolute',
-    bottom: 64,
     alignItems: 'center',
     backgroundColor: '#070707',
     padding: 20,
-    borderRadius: 12
   },
   resultText: {
     marginBottom: 12,
