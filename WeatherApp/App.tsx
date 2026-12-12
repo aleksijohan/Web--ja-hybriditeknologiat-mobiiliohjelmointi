@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import React from 'react';
+
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import Header from './components/Header';
 import Row from './components/Row';
